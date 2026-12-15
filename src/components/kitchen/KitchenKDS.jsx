@@ -20,7 +20,7 @@ function Ticket({
     DELIVERED: { label: `Đã giao món · Bàn ${robotTask?.task.table_number ?? order.table_id}`, color: 'success' },
   }
   const status = statusConfig[deliveryStatus] ?? {
-    label: order.order_status === 'PENDING' ? 'Chờ robot nhận diện' : 'Chưa có cập nhật robot',
+    label: order.order_status === 'PENDING' ? '' : 'Chưa có cập nhật robot',
     color: 'gold',
   }
 

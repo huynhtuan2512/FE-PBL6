@@ -12,7 +12,7 @@ import { formatClock, formatVND } from '../utils/format'
 import './dashboard.css'
 
 const ORDER_STATUS = {
-  PENDING: { label: 'Chờ robot nhận diện', color: 'gold' },
+  PENDING: { label: '', color: 'gold' },
   PROCESSING: { label: 'Đang xử lý robot', color: 'processing' },
   DELIVERING: { label: 'Đang/đã giao · chờ thanh toán', color: 'blue' },
   COMPLETED: { label: 'Hoàn tất', color: 'success' },
