@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { getActiveOrders } from '../services/restaurantApi'
+import { cancelOrderDetail, getActiveOrders } from '../services/restaurantApi'
 import { formatVnd } from '../mockData'
 
 const ORDER_STATUSES = {
@@ -14,6 +14,10 @@ export default function CustomerOrderTracking({ tableId, dishes, refreshKey }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [lastUpdated, setLastUpdated] = useState(null)
+  const [localRefreshKey, setLocalRefreshKey] = useState(0)
+  const [cancelingId, setCancelingId] = useState('')
+  const [pendingCancel, setPendingCancel] = useState(null)
+  const [notice, setNotice] = useState(null)
   const dishById = useMemo(
     () => new Map((dishes ?? []).map((dish) => [dish.dish_id, dish])),
     [dishes],
@@ -48,7 +52,22 @@ export default function CustomerOrderTracking({ tableId, dishes, refreshKey }) {
       controller.abort()
       window.clearInterval(timer)
     }
-  }, [refreshKey, tableId])
+  }, [refreshKey, localRefreshKey, tableId])
+
+  const handleCancelDetail = async (detailId) => {
+    setCancelingId(detailId)
+    try {
+      await cancelOrderDetail(detailId, tableId)
+      setPendingCancel(null)
+      setNotice({ type: 'success', message: 'Đã hủy món chưa giao.' })
+      setLocalRefreshKey((value) => value + 1)
+    } catch (requestError) {
+      setPendingCancel(null)
+      setNotice({ type: 'error', message: requestError.message || 'Không thể hủy món.' })
+    } finally {
+      setCancelingId('')
+    }
+  }
 
   return (
     <section id="order-tracking" className="mt-7 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
@@ -76,6 +95,25 @@ export default function CustomerOrderTracking({ tableId, dishes, refreshKey }) {
         <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-800">
           {error}
         </p>
+      )}
+      {notice && (
+        <div
+          role="status"
+          className={`mt-4 flex items-start justify-between gap-3 rounded-xl border p-3 text-sm font-semibold ${
+            notice.type === 'success'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+              : 'border-red-200 bg-red-50 text-red-800'
+          }`}
+        >
+          <span>{notice.message}</span>
+          <button
+            type="button"
+            onClick={() => setNotice(null)}
+            className="shrink-0 rounded px-2 py-1 text-xs font-bold underline"
+          >
+            Đóng
+          </button>
+        </div>
       )}
       {!loading && !error && orders?.length === 0 && (
         <p className="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-700">
@@ -120,6 +158,20 @@ export default function CustomerOrderTracking({ tableId, dishes, refreshKey }) {
                         <p className={`mt-1 text-sm font-bold ${served ? 'text-emerald-700' : 'text-amber-700'}`}>
                           {served ? 'Đã giao' : 'Chưa giao'}
                         </p>
+                        {item.cancellable === true && !served && (
+                          <button
+                            type="button"
+                            disabled={cancelingId === item.detail_id}
+                            onClick={() => setPendingCancel({
+                              detailId: item.detail_id,
+                              dishName: dish?.dish_name ?? `Món ${item.dish_id}`,
+                              quantity: item.quantity,
+                            })}
+                            className="mt-2 rounded-lg border border-red-200 px-3 py-1 text-sm font-bold text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                          >
+                            {cancelingId === item.detail_id ? 'Đang hủy...' : 'Hủy món'}
+                          </button>
+                        )}
                       </div>
                     </div>
                   )
@@ -138,6 +190,48 @@ export default function CustomerOrderTracking({ tableId, dishes, refreshKey }) {
         <p className="mt-3 text-xs text-slate-600">
           Trạng thái đơn được tự động cập nhật khoảng mỗi 5 giây.
         </p>
+      )}
+      {pendingCancel && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setPendingCancel(null)
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="cancel-detail-title"
+            className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl"
+          >
+            <p className="text-sm font-bold text-red-600">Xác nhận hủy món</p>
+            <h3 id="cancel-detail-title" className="mt-2 text-lg font-bold text-slate-900">
+              Hủy {pendingCancel.quantity} × {pendingCancel.dishName}?
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Món đã được robot nhận hoặc đã giao sẽ không thể hủy.
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setPendingCancel(null)}
+                disabled={cancelingId === pendingCancel.detailId}
+                className="min-h-[44px] rounded-xl border border-slate-200 px-4 text-sm font-bold text-slate-700 disabled:opacity-50"
+              >
+                Không
+              </button>
+              <button
+                type="button"
+                onClick={() => handleCancelDetail(pendingCancel.detailId)}
+                disabled={cancelingId === pendingCancel.detailId}
+                className="min-h-[44px] rounded-xl bg-red-600 px-4 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {cancelingId === pendingCancel.detailId ? 'Đang hủy...' : 'Hủy món'}
+              </button>
+            </div>
+          </section>
+        </div>
       )}
     </section>
   )

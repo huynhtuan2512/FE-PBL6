@@ -40,3 +40,9 @@ export const createOrder = (payload) =>
     method: 'POST',
     body: JSON.stringify(payload),
   })
+
+export const cancelOrderDetail = (detailId, tableId) =>
+  request(
+    `/public/orders/details/${encodeURIComponent(detailId)}?table_id=${encodeURIComponent(tableId)}`,
+    { method: 'DELETE' },
+  )
