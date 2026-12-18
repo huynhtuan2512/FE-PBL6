@@ -9,3 +9,5 @@ export const updateOrderStatus = (id, order_status) =>
   api.patch(`/staff/orders/${id}/status`, { order_status }).then(unwrap)
 export const updateOrderDetailServed = (detail_id, served_status) =>
   api.patch(`/staff/orders/details/${encodeURIComponent(detail_id)}/served`, { served_status }).then(unwrap)
+export const cancelOrderDetail = (detail_id) =>
+  api.delete(`/staff/orders/details/${encodeURIComponent(detail_id)}`).then(unwrap)

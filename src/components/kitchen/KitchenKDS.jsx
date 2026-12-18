@@ -1,18 +1,24 @@
-import { Space, Tag, Typography } from 'antd'
-import { Timer } from '@phosphor-icons/react'
+import { useState } from 'react'
+import { Button, Popconfirm, Space, Tag, Typography } from 'antd'
+import { Timer, Trash } from '@phosphor-icons/react'
 import DataState from '../common/DataState'
 import { useOrderDetails } from '../../hooks/useOrderDetails'
 import { minutesSince } from '../../utils/format'
+import { cancelOrderDetail } from '../../services/orderService'
+import { getErrorMessage } from '../../services/api'
 
 function Ticket({
   order,
   dishById,
   robots,
+  onChanged,
+  onNotify,
 }) {
+  const [cancelingId, setCancelingId] = useState('')
   const { details, loading: detailsLoading, error: detailsError, retry } = useOrderDetails(order)
-  const robotTask = (robots ?? [])
+  const robotTasks = (robots ?? [])
     .flatMap((robot) => (robot.tasks ?? []).map((task) => ({ robot, task })))
-    .find(({ task }) => task.order_id === order.order_id)
+  const robotTask = robotTasks.find(({ task }) => task.order_id === order.order_id)
   const deliveryStatus = robotTask?.task.task_status
   const statusConfig = {
     WAITING_FOR_DISH: { label: 'Đang xác định món và bàn', color: 'gold' },
@@ -22,6 +28,20 @@ function Ticket({
   const status = statusConfig[deliveryStatus] ?? {
     label: order.order_status === 'PENDING' ? '' : 'Chưa có cập nhật robot',
     color: 'gold',
+  }
+  const cancelDetail = async (detailId) => {
+    setCancelingId(detailId)
+    try {
+      const updatedOrder = await cancelOrderDetail(detailId)
+      onNotify(updatedOrder.order_status === 'CANCELLED'
+        ? 'Đơn đã hủy vì tất cả món đã được hủy.'
+        : 'Đã hủy món chưa giao.')
+      await onChanged()
+    } catch (requestError) {
+      onNotify(getErrorMessage(requestError), 'danger')
+    } finally {
+      setCancelingId('')
+    }
   }
 
   return (
@@ -57,6 +77,33 @@ function Ticket({
               <Tag color={detail.served_status ? 'success' : 'default'}>
                 {detail.served_status ? 'Đã giao tới bàn' : 'Chờ robot giao'}
               </Tag>
+              {!detail.served_status && (() => {
+                const detailTask = robotTasks.find(({ task }) => task.detail_id === detail.detail_id)?.task
+                const blocked = ['DELIVERING', 'DELIVERED'].includes(detailTask?.task_status)
+                  || (detail.served_quantity || 0) > 0
+                if (blocked) return null
+                return (
+                  <Popconfirm
+                    title="Hủy món này?"
+                    description="Chỉ món chưa được robot giao mới có thể hủy."
+                    okText="Hủy món"
+                    cancelText="Không"
+                    okButtonProps={{ danger: true }}
+                    disabled={blocked}
+                    onConfirm={() => cancelDetail(detail.detail_id)}
+                  >
+                    <Button
+                      size="small"
+                      danger
+                      icon={<Trash size={15} />}
+                      disabled={blocked}
+                      loading={cancelingId === detail.detail_id}
+                    >
+                      Hủy món
+                    </Button>
+                  </Popconfirm>
+                )
+              })()}
               {detail.notes && <Typography.Text type="secondary">Ghi chú: {detail.notes}</Typography.Text>}
             </div>
           </div>
@@ -100,6 +147,8 @@ export default function KitchenKDS({
             order={order}
             dishById={dishById}
             robots={robots}
+            onChanged={onChanged}
+            onNotify={onNotify}
           />
         ))}
       </div>
