@@ -2,6 +2,14 @@ import { useEffect, useMemo, useState } from 'react'
 import { cancelOrderDetail, getActiveOrders } from '../services/restaurantApi'
 import { formatVnd } from '../mockData'
 
+const parseApiDate = (value) => {
+  if (value instanceof Date) return new Date(value)
+  if (typeof value !== 'string') return new Date(value)
+
+  const normalized = /(?:Z|[+-]\d{2}:\d{2})$/i.test(value) ? value : `${value}Z`
+  return new Date(normalized)
+}
+
 const ORDER_STATUSES = {
   PENDING: { label: 'Đã nhận đơn · chờ xử lý', style: 'bg-amber-100 text-amber-900' },
   PREPARING: { label: 'Nhà bếp đang chuẩn bị món', style: 'bg-blue-100 text-blue-900' },
@@ -130,7 +138,7 @@ export default function CustomerOrderTracking({ tableId, dishes, refreshKey }) {
                 <div>
                   <p className="text-sm font-bold text-slate-900">Đơn #{order.order_id}</p>
                   <p className="mt-1 text-xs text-slate-600">
-                    Bàn {tableId}{order.created_at ? ` · ${new Date(order.created_at).toLocaleString('vi-VN')}` : ''}
+                    Bàn {tableId}{order.created_at ? ` · ${parseApiDate(order.created_at).toLocaleString('vi-VN')}` : ''}
                   </p>
                 </div>
                 <span className={`rounded-full px-3 py-2 text-sm font-bold ${status?.style ?? 'bg-slate-100 text-slate-800'}`}>
