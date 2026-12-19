@@ -3,7 +3,7 @@ import { Button, Popconfirm, Space, Tag, Typography } from 'antd'
 import { Timer, Trash } from '@phosphor-icons/react'
 import DataState from '../common/DataState'
 import { useOrderDetails } from '../../hooks/useOrderDetails'
-import { minutesSince } from '../../utils/format'
+import { formatTimeAgo, parseApiDate } from '../../utils/format'
 import { cancelOrderDetail } from '../../services/orderService'
 import { getErrorMessage } from '../../services/api'
 
@@ -52,7 +52,7 @@ function Ticket({
       </div>
       <Typography.Text className="staff-ticket-time" type="secondary">
         <Timer size={14} aria-hidden="true" />
-        {order.created_at ? `Tạo ${minutesSince(order.created_at)} phút trước` : 'Chưa có thời điểm tạo'}
+        {order.created_at ? `Tạo ${formatTimeAgo(order.created_at)}` : 'Chưa có thời điểm tạo'}
       </Typography.Text>
 
       <div className="staff-ticket-dishes">
@@ -126,7 +126,7 @@ export default function KitchenKDS({
   const dishById = Object.fromEntries((dishes ?? []).map((dish) => [dish.dish_id, dish]))
   const tickets = (orders ?? [])
     .filter((order) => ['PENDING'].includes(order.order_status))
-    .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
+    .sort((a, b) => parseApiDate(a.created_at) - parseApiDate(b.created_at))
 
   if (loading && orders === null) {
     return <DataState status="loading" message="Đang tải trạng thái phục vụ..." />

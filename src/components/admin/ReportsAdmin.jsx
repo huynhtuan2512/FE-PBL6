@@ -7,7 +7,7 @@ import { useApi } from '../../hooks/useApi'
 import { getReportStaff, getSalesReport } from '../../services/invoiceService'
 import { getErrorMessage } from '../../services/api'
 import { downloadSalesWorkbook } from '../../utils/salesWorkbook'
-import { formatVND } from '../../utils/format'
+import { formatVND, parseApiDate } from '../../utils/format'
 
 const now = new Date()
 const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
@@ -69,7 +69,7 @@ export default function ReportsAdmin() {
       title: 'Thời gian',
       dataIndex: 'created_at',
       key: 'created_at',
-      render: (value) => value ? new Date(value).toLocaleString('vi-VN') : '—',
+      render: (value) => value ? parseApiDate(value).toLocaleString('vi-VN') : '—',
     },
   ]
 
