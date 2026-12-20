@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Alert, Button, Input, Space, Table, Tabs, Tag, Typography } from 'antd'
 import {
   ChartLineUp as ChartNoAxesCombined,
+  CloudArrowDown,
   FileText as FileClock,
   List as Menu,
   Pencil,
@@ -12,6 +13,7 @@ import {
 import OrderTableTransferModal from '../components/tables/OrderTableTransferModal'
 import CategoryAdmin from '../components/admin/CategoryAdmin'
 import DishFormModal from '../components/admin/DishFormModal'
+import OtaAdmin from '../components/admin/OtaAdmin'
 import ReportsAdmin from '../components/admin/ReportsAdmin'
 import UserFormModal from '../components/admin/UserFormModal'
 import ContentPanel from '../components/common/ContentPanel'
@@ -39,6 +41,7 @@ const adminSections = [
   { key: 'users', label: 'Tài khoản & phân quyền', icon: UserRound },
   { key: 'logs', label: 'Nhật ký hệ thống', icon: FileClock },
   { key: 'reports', label: 'Báo cáo', icon: ChartNoAxesCombined },
+  { key: 'ota', label: 'Cập nhật model (OTA)', icon: CloudArrowDown },
 ]
 
 export default function AdminWorkspace({ onNotify }) {
@@ -75,7 +78,9 @@ export default function AdminWorkspace({ onNotify }) {
                   ? <CategoryAdmin onNotify={onNotify} />
                 : key === 'logs'
                   ? <AuditLogs />
-                  : <ReportsAdmin />,
+                  : key === 'ota'
+                    ? <OtaAdmin onNotify={onNotify} />
+                    : <ReportsAdmin />,
           }))}
         />
       </ContentPanel>

@@ -186,3 +186,184 @@
     margin-left: 0;
   }
 }
+
+/* ---------------------------------------------------------------- OTA model */
+.ota-admin {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ota-admin .admin-section-header {
+  margin-bottom: 0;
+}
+
+.ota-full {
+  width: 100%;
+}
+
+.ota-block {
+  margin-bottom: var(--space-4);
+}
+
+.ota-card.ant-card {
+  border-color: var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.ota-dragger .ant-upload-list-picture-card {
+  max-height: 16rem;
+  overflow-y: auto;
+}
+
+.ota-dragger-icon {
+  display: flex;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.ota-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.ota-thumb {
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.ota-thumb-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+}
+
+.ota-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.ota-hash {
+  overflow-wrap: anywhere;
+}
+
+.ota-deploy.ant-card {
+  margin-top: var(--space-4);
+}
+
+.ota-robot-select {
+  min-width: 18rem;
+}
+
+.ota-deploy-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.ota-deploy-message {
+  margin: var(--space-2) 0 0;
+}
+
+.ota-robot-card.ant-card {
+  min-width: 15rem;
+}
+
+.ota-row-selected > td {
+  background: rgba(37, 99, 235, 0.06) !important;
+}
+
+.ota-admin .admin-data-table .ant-table-tbody > tr {
+  cursor: pointer;
+}
+
+.ota-charts {
+  margin-top: var(--space-2);
+}
+
+.ota-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.ota-chart-legend i,
+.ota-tooltip i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.ota-chart-note {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+.ota-chart {
+  margin: 0;
+}
+
+.ota-chart figcaption {
+  margin-bottom: var(--space-1);
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.ota-chart-wrap {
+  position: relative;
+}
+
+.ota-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ota-grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.ota-axis {
+  fill: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.ota-crosshair {
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.ota-tooltip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
