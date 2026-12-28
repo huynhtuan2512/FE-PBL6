@@ -1,6 +1,10 @@
 # Quy chuẩn giao diện frontend
 
-Tài liệu này là quy chuẩn bắt buộc cho mọi thay đổi giao diện trong frontend `FE-internal`. Áp dụng cho trang mới, chỉnh sửa trang, component, CSS và nội dung hiển thị. Khi yêu cầu nghiệp vụ bắt buộc khác quy chuẩn, phải ghi rõ lý do trong pull request hoặc mô tả bàn giao và giới hạn ngoại lệ ở đúng phạm vi cần thiết.
+Tài liệu này là quy tắc triển khai bắt buộc cho mọi thay đổi giao diện trong frontend `FE-internal`. Áp dụng cho trang mới, chỉnh sửa trang, component, CSS và nội dung hiển thị.
+
+`FE-internal/DESIGN_SYSTEM.md` là chuẩn giao diện mục tiêu, quy định ngôn ngữ thị giác và các giá trị thiết kế cần hướng tới. Tài liệu này quy định cách triển khai chuẩn đó trong kiến trúc hiện có, bao gồm các giới hạn kỹ thuật và yêu cầu bảo toàn nghiệp vụ; không thay thế hoặc hạ thấp chuẩn giao diện mục tiêu. Thứ tự ưu tiên là: (1) bảo toàn logic, dữ liệu và chức năng hiện hữu; (2) áp dụng Design System làm chuẩn giao diện; (3) tuân thủ các quy tắc triển khai và giới hạn kỹ thuật trong tài liệu này. `tokens.js` và `theme.js` phản ánh implementation hiện tại, không phải lý do để giữ lại giá trị giao diện đang lệch khỏi Design System.
+
+Khi yêu cầu nghiệp vụ hoặc giới hạn kỹ thuật bắt buộc cần ngoại lệ, phải ghi rõ lý do trong pull request hoặc mô tả bàn giao, đánh giá ảnh hưởng và giới hạn ngoại lệ ở đúng phạm vi cần thiết.
 
 ## 1. Nguyên tắc sản phẩm
 
@@ -125,11 +129,12 @@ Thành phần trang trí hoặc hiệu ứng không bị cấm tuyệt đối: c
 
 ## 13. Token và UI library
 
-- Token chính thức của dự án là nguồn duy nhất cho màu, typography, spacing, radius, shadow, kích thước control và breakpoint. Trước khi một token được chính thức tạo/cập nhật, không tự ý phát minh token cục bộ hoặc tạo bộ biến tương đương.
-- Dùng token có sẵn thay vì hardcode giá trị ở component hoặc thêm biến CSS trùng nghĩa. Ngoại lệ chỉ dành cho giá trị dữ liệu động hoặc giá trị cần thiết không thuộc ngôn ngữ thiết kế; phải giữ trong phạm vi nhỏ và nêu lý do.
-- Không thay đổi token để “vừa mắt” riêng một trang. Điều chỉnh token là thay đổi dùng chung, cần rà soát ảnh hưởng toàn ứng dụng.
+- `DESIGN_SYSTEM.md` là nguồn chuẩn cho giao diện mục tiêu. `src/design-system/tokens.js` và `theme.js` là lớp implementation dùng chung và cần được đồng bộ có kiểm soát với chuẩn đó; các giá trị hiện tại trong source không tạo thành quy chuẩn thay thế và không phải lý do để giữ lại màu sắc, kích thước hoặc hiệu ứng đã được Design System xác định khác đi.
+- Dùng token tập trung cho màu, typography, spacing, radius, shadow, kích thước control và breakpoint; không tự tạo giá trị cục bộ hoặc biến CSS trùng nghĩa khi đã có token phù hợp. Giá trị động hoặc ngoại lệ kỹ thuật cần thiết phải giữ trong phạm vi nhỏ và nêu lý do.
+- Cập nhật token là thay đổi dùng chung, không phải chỉnh sửa riêng một trang. Trước khi triển khai, đánh giá ảnh hưởng trên toàn bộ route và component, theme Ant Design, CSS variables, trạng thái nghiệp vụ, tương phản, responsive và các trạng thái tương tác; sau đó kiểm tra lại các màn hình bị ảnh hưởng.
+- Không thay đổi token chỉ để “vừa mắt” một trang, nhưng cũng không dùng token hiện tại để biện minh cho việc giữ giao diện lệch chuẩn. Việc đổi token phải thực hiện ở giai đoạn được duyệt và đi kèm rà soát hồi quy.
 - Ant Design là UI library chính thức của frontend. Ưu tiên component có sẵn và theme/token qua `ConfigProvider`; không thêm UI library thứ hai hoặc dựng lại component tương đương bằng CSS riêng khi AntD đáp ứng yêu cầu.
-- Theme Ant Design và CSS custom properties phải lấy từ nguồn token tập trung của dự án. Không ghi đè token riêng trong từng trang hoặc component.
+- Theme Ant Design và CSS custom properties phải lấy từ nguồn token tập trung của dự án. Không ghi đè token riêng trong từng trang hoặc component; khi đồng bộ với Design System, điều chỉnh nguồn token tập trung thay vì tạo một bộ giá trị cạnh tranh.
 - Tiếp tục dùng cấu trúc component theo tính năng hiện có. Trích component dùng chung khi có ít nhất hai nơi dùng cùng hành vi/markup hoặc khi component tạo ranh giới nghiệp vụ rõ. Không gom các khu vực chỉ giống bề ngoài nhưng có hành vi khác nhau.
 - Tách dữ liệu/API và trình bày theo pattern hiện tại: tái sử dụng service/hook cho dữ liệu; component không tự gọi endpoint lặp lại nếu đã có service phù hợp.
 
