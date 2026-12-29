@@ -146,6 +146,8 @@ function MenuAdmin({ onNotify }) {
       title: 'Giá',
       dataIndex: 'price',
       key: 'price',
+      align: 'right',
+      className: 'admin-number-cell',
       render: formatVND,
     },
     {
@@ -228,7 +230,7 @@ function MenuAdmin({ onNotify }) {
       )}
       {dishes && (
         <Table
-          className="admin-data-table"
+          className="admin-data-table admin-menu-table"
           rowKey="dish_id"
           columns={columns}
           dataSource={dishes}
@@ -357,7 +359,7 @@ function UsersAdmin({ onNotify }) {
             Hiển thị {filteredUsers.length} trong tối đa {users.length} tài khoản đã tải.
           </Typography.Text>
           <Table
-            className="admin-data-table"
+            className="admin-data-table admin-accounts-table"
             rowKey="user_id"
             columns={columns}
             dataSource={filteredUsers}
@@ -414,7 +416,7 @@ function AuditLogs() {
       )}
       {logs && (
         <Table
-          className="admin-data-table"
+          className="admin-data-table admin-logs-table"
           rowKey="log_id"
           columns={columns}
           dataSource={logs}

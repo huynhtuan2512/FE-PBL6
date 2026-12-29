@@ -69,6 +69,7 @@ export default function UserFormModal({ user, onClose, onSaved }) {
 
   return (
     <Modal
+      className="admin-workspace-modal"
       open
       title={editing ? 'Chỉnh sửa tài khoản' : 'Tạo tài khoản'}
       onCancel={onClose}

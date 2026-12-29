@@ -42,6 +42,7 @@ export default function TableOrderModal({
 
   return (
     <Modal
+      className="staff-order-modal"
       open
       title={`Đặt món · Bàn ${String(table.table_number).padStart(2, '0')}`}
       onCancel={onClose}
@@ -61,7 +62,7 @@ export default function TableOrderModal({
       )}
       {dishesError && dishes !== null && (
         <Alert
-          className="admin-form-error"
+          className="staff-order-form-error"
           type="warning"
           showIcon
           title="Không thể làm mới thực đơn."
@@ -71,7 +72,7 @@ export default function TableOrderModal({
       )}
       {dishes !== null && availableDishes.length === 0 && (
         <Alert
-          className="admin-form-error"
+          className="staff-order-form-error"
           type="warning"
           showIcon
           title="Chưa có món nào đang bán."
@@ -134,14 +135,14 @@ export default function TableOrderModal({
           </Form.List>
           {error && (
             <Alert
-              className="admin-form-error"
+              className="staff-order-form-error"
               type="error"
               showIcon
               title="Không thể tạo đơn hàng."
               description={error}
             />
           )}
-          <div className="admin-form-actions">
+          <div className="staff-order-form-actions">
             <Button onClick={onClose} disabled={saving}>Hủy</Button>
             <Button
               type="primary"

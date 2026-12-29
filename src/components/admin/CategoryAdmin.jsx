@@ -91,7 +91,7 @@ export default function CategoryAdmin({ onNotify }) {
       {error && categories === null && <DataState status="error" error={error} onRetry={() => reload()} />}
       {categories && (
         <Table
-          className="admin-data-table"
+          className="admin-data-table admin-category-table"
           rowKey="category_id"
           columns={columns}
           dataSource={categories}
@@ -103,6 +103,7 @@ export default function CategoryAdmin({ onNotify }) {
       )}
       {editing !== undefined && (
         <Modal
+          className="admin-workspace-modal"
           open
           title={editing ? 'Sửa danh mục' : 'Thêm danh mục'}
           onCancel={() => setEditing(undefined)}

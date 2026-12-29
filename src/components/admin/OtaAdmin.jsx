@@ -163,7 +163,7 @@ export default function OtaAdmin({ onNotify }) {
 
       <Card className="ota-card" title="Lịch sử train & OTA" size="small">
         <Table
-          className="admin-data-table"
+          className="admin-data-table admin-ota-history-table"
           rowKey="job_id"
           size="small"
           loading={jobsState.loading && !jobsState.data}

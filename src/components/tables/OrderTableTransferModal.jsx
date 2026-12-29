@@ -27,6 +27,7 @@ export default function OrderTableTransferModal({ onClose, onSaved }) {
 
   return (
     <Modal
+      className="admin-workspace-modal"
       open
       title="Chuyển đơn sang bàn trống"
       onCancel={onClose}

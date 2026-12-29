@@ -39,6 +39,7 @@ export default function DishFormModal({ dish, onClose, onSaved }) {
 
   return (
     <Modal
+      className="admin-workspace-modal"
       open
       title={editing ? 'Sửa món ăn' : 'Thêm món mới'}
       onCancel={onClose}

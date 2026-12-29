@@ -47,7 +47,7 @@ function Ticket({
   return (
     <article className="kds-ticket">
       <div className="staff-ticket-header">
-        <Typography.Text strong>Đơn #{order.order_id} · Bàn {order.table_id}</Typography.Text>
+        <Typography.Text strong>Bàn {order.table_id}</Typography.Text>
         <Tag color={status.color}>{status.label}</Tag>
       </div>
       <Typography.Text className="staff-ticket-time" type="secondary">

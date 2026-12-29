@@ -60,9 +60,9 @@ export default function ReportsAdmin() {
     { title: 'Mã đơn', dataIndex: 'order_id', key: 'order_id' },
     { title: 'Bàn', dataIndex: 'table_id', key: 'table_id' },
     { title: 'Nhân viên', dataIndex: 'staff_name', key: 'staff_name', render: (value) => value || 'Tài khoản đã xóa' },
-    { title: 'Tổng tiền', dataIndex: 'total_amount', key: 'total_amount', render: formatVND },
-    { title: 'Giảm giá', dataIndex: 'discount_amount', key: 'discount_amount', render: formatVND },
-    { title: 'Thực thu', dataIndex: 'final_amount', key: 'final_amount', render: formatVND },
+    { title: 'Tổng tiền', dataIndex: 'total_amount', key: 'total_amount', align: 'right', className: 'admin-number-cell', render: formatVND },
+    { title: 'Giảm giá', dataIndex: 'discount_amount', key: 'discount_amount', align: 'right', className: 'admin-number-cell', render: formatVND },
+    { title: 'Thực thu', dataIndex: 'final_amount', key: 'final_amount', align: 'right', className: 'admin-number-cell', render: formatVND },
     { title: 'Thanh toán', dataIndex: 'payment_status', key: 'payment_status', render: (value) => PAYMENT_STATUSES.find((item) => item.value === value)?.label ?? value },
     { title: 'Phương thức', dataIndex: 'payment_method', key: 'payment_method' },
     {
@@ -211,7 +211,7 @@ export default function ReportsAdmin() {
             <Col xs={12} xl={6}><Card size="small"><Statistic title="Doanh thu đã thu" value={formatVND(report.revenue)} /></Card></Col>
           </Row>
           <Table
-            className="admin-data-table"
+            className="admin-data-table admin-report-table"
             rowKey="invoice_id"
             columns={columns}
             dataSource={report.rows}

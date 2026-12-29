@@ -46,9 +46,9 @@ export default function Dashboard() {
   const robotsDelivering = robots.filter((robot) => robot.delivery_status === 'DELIVERING').length
 
   const orderColumns = [
-    { title: 'Mã đơn', dataIndex: 'order_id', key: 'order_id' },
-    { title: 'Bàn', dataIndex: 'table_id', key: 'table_id' },
-    { title: 'Tổng đơn', dataIndex: 'total_amount', key: 'total_amount', render: formatVND },
+    { title: 'Mã đơn', dataIndex: 'order_id', key: 'order_id', className: 'dashboard-id' },
+    { title: 'Bàn', dataIndex: 'table_id', key: 'table_id', className: 'dashboard-id' },
+    { title: 'Tổng đơn', dataIndex: 'total_amount', key: 'total_amount', align: 'right', className: 'dashboard-number', render: formatVND },
     {
       title: 'Trạng thái',
       dataIndex: 'order_status',
@@ -59,7 +59,7 @@ export default function Dashboard() {
 
   const tableColumns = [
     { title: 'Bàn', dataIndex: 'table_number', key: 'table_number', render: (number) => `Bàn ${String(number).padStart(2, '0')}` },
-    { title: 'Sức chứa', dataIndex: 'capacity', key: 'capacity', render: (capacity) => `${capacity ?? 4} chỗ` },
+    { title: 'Sức chứa', dataIndex: 'capacity', key: 'capacity', align: 'right', className: 'dashboard-number', render: (capacity) => `${capacity ?? 4} chỗ` },
     {
       title: 'Trạng thái',
       dataIndex: 'status',
@@ -69,10 +69,10 @@ export default function Dashboard() {
   ]
 
   const invoiceColumns = [
-    { title: 'Mã hóa đơn', dataIndex: 'invoice_id', key: 'invoice_id' },
-    { title: 'Mã đơn', dataIndex: 'order_id', key: 'order_id' },
+    { title: 'Mã hóa đơn', dataIndex: 'invoice_id', key: 'invoice_id', className: 'dashboard-id' },
+    { title: 'Mã đơn', dataIndex: 'order_id', key: 'order_id', className: 'dashboard-id' },
     { title: 'Thanh toán', dataIndex: 'payment_method', key: 'payment_method' },
-    { title: 'Thực thu', dataIndex: 'final_amount', key: 'final_amount', render: formatVND },
+    { title: 'Thực thu', dataIndex: 'final_amount', key: 'final_amount', align: 'right', className: 'dashboard-number', render: formatVND },
     { title: 'Thời gian', dataIndex: 'created_at', key: 'created_at', render: (value) => value ? formatClock(value) : '—' },
   ]
 
@@ -118,10 +118,10 @@ export default function Dashboard() {
       />
 
       <Row className="dashboard-metrics" gutter={[12, 12]}>
-        <Col xs={12} sm={6}><Card size="small"><Statistic title="Đơn chưa hoàn tất" value={ordersState.error && ordersState.data === null ? '—' : activeOrders} /></Card></Col>
-        <Col xs={12} sm={6}><Card size="small"><Statistic title="Bàn đang sử dụng" value={tablesState.error && tablesState.data === null ? '—' : `${occupiedTables}/${tables.length}`} /></Card></Col>
-        <Col xs={12} sm={6}><Card size="small"><Statistic title="Robot đang online" value={robotsState.error && robotsState.data === null ? '—' : `${onlineRobots}/${robots.length}`} /></Card></Col>
-        <Col xs={12} sm={6}><Card size="small"><Statistic title="Robot đang giao món" value={robotsState.error && robotsState.data === null ? '—' : robotsDelivering} /></Card></Col>
+        <Col xs={12} sm={6}><Card className="dashboard-metric-card" size="small"><Statistic title="Đơn chưa hoàn tất" value={ordersState.error && ordersState.data === null ? '—' : activeOrders} /></Card></Col>
+        <Col xs={12} sm={6}><Card className="dashboard-metric-card" size="small"><Statistic title="Bàn đang sử dụng" value={tablesState.error && tablesState.data === null ? '—' : `${occupiedTables}/${tables.length}`} /></Card></Col>
+        <Col xs={12} sm={6}><Card className="dashboard-metric-card" size="small"><Statistic title="Robot đang online" value={robotsState.error && robotsState.data === null ? '—' : `${onlineRobots}/${robots.length}`} /></Card></Col>
+        <Col xs={12} sm={6}><Card className="dashboard-metric-card" size="small"><Statistic title="Robot đang giao món" value={robotsState.error && robotsState.data === null ? '—' : robotsDelivering} /></Card></Col>
       </Row>
 
       <Row gutter={[16, 16]}>
@@ -137,13 +137,13 @@ export default function Dashboard() {
             {renderData(tablesState, tables, tableColumns, 'table_id', 'bàn')}
           </ContentPanel>
         </Col>
-        <Col xs={24}>
+        <Col xs={24} xl={12}>
           <ContentPanel className="dashboard-orders-panel">
             <SectionHeader title="Hóa đơn gần đây" className="dashboard-card-header" />
             {renderData(invoicesState, invoices, invoiceColumns, 'invoice_id', 'hóa đơn')}
           </ContentPanel>
         </Col>
-        <Col xs={24}>
+        <Col xs={24} xl={12}>
           <ContentPanel className="dashboard-orders-panel">
             <SectionHeader title="Trạng thái robot" className="dashboard-card-header" />
             {robotsState.loading && robotsState.data === null && (
@@ -166,12 +166,12 @@ export default function Dashboard() {
                 className="dashboard-orders-table"
                 rowKey="robot_id"
                 columns={[
-                  { title: 'Robot', dataIndex: 'robot_id', key: 'robot_id' },
+                  { title: 'Robot', dataIndex: 'robot_id', key: 'robot_id', className: 'dashboard-id' },
                   { title: 'Trạng thái', dataIndex: 'delivery_status', key: 'delivery_status', render: (status) => (
                     <Tag>{status || 'Chưa xác định'}</Tag>
                   ) },
                   { title: 'Bàn', dataIndex: 'table_number', key: 'table_number', render: (number) => number ? `Bàn ${number}` : '—' },
-                  { title: 'Mã đơn', dataIndex: 'order_id', key: 'order_id', render: (orderId) => orderId || '—' },
+                  { title: 'Mã đơn', dataIndex: 'order_id', key: 'order_id', className: 'dashboard-id', render: (orderId) => orderId || '—' },
                   { title: 'Kết nối', dataIndex: 'online', key: 'online', render: (online) => <Tag color={online ? 'success' : 'default'}>{online ? 'Online' : 'Offline'}</Tag> },
                 ]}
                 dataSource={robots}

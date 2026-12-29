@@ -5,9 +5,14 @@ import { Button } from 'antd'
 import { useAuth } from '../../context/AuthContext'
 
 const links = [
-  { to: '/dashboard', label: 'Tổng quan', icon: SquaresFour, roles: ['ADMIN', 'STAFF'] },
-  { to: '/staff', label: 'Không gian phục vụ', icon: ChefHat, roles: ['ADMIN', 'STAFF'] },
-  { to: '/admin', label: 'Quản trị hệ thống', icon: ShieldCheck, roles: ['ADMIN'] },
+  { group: 'operations', to: '/staff', label: 'Không gian phục vụ', icon: ChefHat, roles: ['ADMIN', 'STAFF'] },
+  { group: 'operations', to: '/dashboard', label: 'Tổng quan', icon: SquaresFour, roles: ['ADMIN', 'STAFF'] },
+  { group: 'administration', to: '/admin', label: 'Quản trị hệ thống', icon: ShieldCheck, roles: ['ADMIN'] },
+]
+
+const linkGroups = [
+  { key: 'operations', label: 'Vận hành hằng ngày' },
+  { key: 'administration', label: 'Quản trị' },
 ]
 
 export default function Sidebar({ mobileNav, onClose }) {
@@ -33,25 +38,34 @@ export default function Sidebar({ mobileNav, onClose }) {
         <Button
           className="icon-button mobile-close"
           type="text"
-          icon={<X size={18} />}
+          icon={<X size={18} aria-hidden="true" />}
           onClick={onClose}
           aria-label="Đóng menu"
         />
       </div>
       <div className="workspace-label">Khu vực · {roleLabel}</div>
       <nav id="primary-navigation" ref={navRef} className="sidebar-nav" aria-label="Điều hướng chính">
-        {links.filter((link) => link.roles.includes(role)).map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            onClick={onClose}
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-          >
-            <Icon size={18} aria-hidden="true" />
-            <span>{label}</span>
-            <CaretRight className="nav-arrow" size={15} aria-hidden="true" />
-          </NavLink>
-        ))}
+        {linkGroups.map(({ key, label }) => {
+          const visibleLinks = links.filter((link) => link.group === key && link.roles.includes(role))
+          if (!visibleLinks.length) return null
+          return (
+            <div className="sidebar-nav-group" key={key}>
+              <div className="sidebar-nav-group-label">{label}</div>
+              {visibleLinks.map(({ to, label: linkLabel, icon: Icon }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  onClick={onClose}
+                  className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                >
+                  <Icon size={18} aria-hidden="true" />
+                  <span>{linkLabel}</span>
+                  <CaretRight className="nav-arrow" size={15} aria-hidden="true" />
+                </NavLink>
+              ))}
+            </div>
+          )
+        })}
       </nav>
       <div className="sidebar-user">
         <div className="user-avatar" aria-hidden="true">{displayName?.charAt(0) || '?'}</div>

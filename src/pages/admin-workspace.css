@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  min-width: 0;
 }
 
 .admin-workspace .ds-page-header {
@@ -9,10 +10,11 @@
 }
 
 .admin-workspace .admin-panel.ant-card {
+  min-width: 0;
   min-height: 0;
   border-color: var(--color-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
 }
 
 .admin-workspace .admin-tabs {
@@ -31,43 +33,86 @@
   padding-inline: var(--space-3);
 }
 
-.admin-tab-label {
+.admin-workspace .admin-tabs .ant-tabs-tab-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.admin-workspace .admin-tab-label {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   white-space: nowrap;
 }
 
-.admin-section {
+.admin-workspace .admin-section {
   min-width: 0;
 }
 
-.admin-section-header {
+.admin-workspace .admin-section-header {
   margin-bottom: var(--space-4);
 }
 
-.admin-user-search {
+.admin-workspace .admin-user-search {
   width: min(100%, 20rem);
 }
 
-.admin-data-table {
+.admin-workspace .admin-data-table {
+  width: 100%;
   max-width: 100%;
+  min-width: 0;
 }
 
-.admin-data-table .ant-table-cell {
+.admin-workspace .admin-data-table .ant-table-cell {
   vertical-align: middle;
+  font-variant-numeric: tabular-nums;
 }
 
-.admin-dish-name {
-  min-width: 12rem;
+.admin-workspace .admin-data-table .ant-table-thead > tr > th {
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
 }
 
-.admin-dish-name > span:last-child {
+.admin-workspace .admin-number-cell {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-workspace .admin-category-table .ant-table-cell,
+.admin-workspace .admin-logs-table .ant-table-cell,
+.admin-workspace .admin-report-table .ant-table-cell {
   overflow-wrap: anywhere;
 }
 
-.admin-dish-name img,
-.admin-dish-image-placeholder {
+.admin-workspace .admin-accounts-table .ant-table-cell,
+.admin-workspace .admin-menu-table .ant-table-cell,
+.admin-workspace .admin-ota-history-table .ant-table-cell {
+  white-space: normal;
+}
+
+.admin-workspace .admin-logs-table .ant-table-tbody > tr > td:first-child,
+.admin-workspace .admin-logs-table .ant-table-tbody > tr > td:nth-child(2) {
+  white-space: nowrap;
+}
+
+.admin-workspace .admin-data-table .ant-btn {
+  min-height: var(--control-height-md);
+}
+
+.admin-workspace .admin-dish-name {
+  min-width: 12rem;
+}
+
+.admin-workspace .admin-dish-name > span:last-child {
+  color: var(--color-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.admin-workspace .admin-dish-name img,
+.admin-workspace .admin-dish-image-placeholder {
   flex: 0 0 auto;
   width: 2.5rem;
   height: 2.5rem;
@@ -75,41 +120,42 @@
   object-fit: cover;
 }
 
-.admin-dish-image-placeholder {
+.admin-workspace .admin-dish-image-placeholder {
   display: inline-block;
   border: 1px solid var(--color-border);
   background: var(--color-surface-muted);
 }
 
-.admin-user-name {
+.admin-workspace .admin-user-name {
   display: grid;
   gap: var(--space-1);
   min-width: 10rem;
 }
 
-.admin-result-count {
+.admin-workspace .admin-result-count {
   display: block;
   margin-bottom: var(--space-3);
 }
 
-.admin-action-error,
-.admin-form-error {
+.admin-workspace .admin-action-error,
+.admin-workspace-modal .admin-form-error {
   margin-block: var(--space-3);
 }
 
-.admin-entity-form {
+.admin-workspace-modal .admin-entity-form {
   margin-top: var(--space-5);
 }
 
-.admin-entity-form .ant-form-item {
+.admin-workspace-modal .admin-entity-form .ant-form-item {
   margin-bottom: var(--space-4);
 }
 
-.admin-full-width {
+.admin-workspace-modal .admin-full-width {
   width: 100%;
 }
 
-.admin-visually-hidden {
+.admin-workspace .admin-visually-hidden,
+.admin-workspace-modal .admin-visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -121,7 +167,7 @@
   border: 0;
 }
 
-.admin-dish-preview {
+.admin-workspace-modal .admin-dish-preview {
   display: block;
   max-width: 15rem;
   max-height: 10rem;
@@ -130,7 +176,7 @@
   object-fit: cover;
 }
 
-.admin-form-actions {
+.admin-workspace-modal .admin-form-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -139,8 +185,64 @@
   margin-top: var(--space-5);
 }
 
-.admin-form-submit-actions {
+.admin-workspace-modal .admin-form-submit-actions {
   margin-left: auto;
+}
+
+.admin-workspace .admin-report-filters {
+  max-width: 100%;
+  margin-bottom: var(--space-4);
+}
+
+.admin-workspace .admin-report-filters .ant-space-item {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.admin-workspace .admin-report-metrics .ant-card {
+  height: 100%;
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+.admin-workspace .admin-report-metrics .ant-statistic-content {
+  color: var(--color-text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-workspace .ant-alert {
+  min-width: 0;
+}
+
+.admin-workspace-modal {
+  max-width: calc(100vw - var(--space-4) - var(--space-4));
+}
+
+.admin-workspace-modal .ant-modal-content {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--space-8));
+}
+
+.admin-workspace-modal .ant-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.admin-workspace-modal .ant-form-item-control,
+.admin-workspace-modal .ant-form-item-control-input,
+.admin-workspace-modal .ant-select,
+.admin-workspace-modal .ant-input-number {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.admin-workspace-modal .ant-form-item-control-input-content > .ant-input,
+.admin-workspace-modal .ant-form-item-control-input-content > .ant-input-affix-wrapper,
+.admin-workspace-modal .ant-form-item-control-input-content > .ant-select {
+  width: 100%;
 }
 
 @media (max-width: 760px) {
@@ -160,7 +262,7 @@
     gap: var(--space-1);
   }
 
-  .admin-user-search {
+  .admin-workspace .admin-user-search {
     width: 100%;
   }
 
@@ -176,65 +278,88 @@
     max-width: 100%;
   }
 
-  .admin-form-actions {
+  .admin-workspace-modal .admin-form-actions {
     align-items: stretch;
     flex-direction: column-reverse;
   }
 
-  .admin-form-submit-actions {
+  .admin-workspace-modal .admin-form-actions > .ant-btn,
+  .admin-workspace-modal .admin-form-submit-actions > .ant-btn {
+    min-height: 44px;
+  }
+
+  .admin-workspace-modal .admin-form-submit-actions {
     justify-content: flex-end;
     margin-left: 0;
+  }
+
+  .admin-workspace .admin-section-header .ds-section-header-extra > .ant-space {
+    flex-wrap: wrap;
+  }
+
+  .admin-workspace .ota-robot-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-workspace .ota-robot-card.ant-card {
+    min-width: min(15rem, 100%);
+  }
+
+  .admin-workspace .admin-data-table .ant-btn {
+    min-height: 44px;
   }
 }
 
 /* ---------------------------------------------------------------- OTA model */
-.ota-admin {
+.admin-workspace .ota-admin {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
-.ota-admin .admin-section-header {
+.admin-workspace .ota-admin .admin-section-header {
   margin-bottom: 0;
 }
 
-.ota-full {
+.admin-workspace .ota-full {
   width: 100%;
 }
 
-.ota-block {
+.admin-workspace .ota-block {
   margin-bottom: var(--space-4);
 }
 
-.ota-card.ant-card {
+.admin-workspace .ota-card.ant-card {
   border-color: var(--color-border);
   border-radius: var(--radius-lg);
+  box-shadow: none;
 }
 
-.ota-dragger .ant-upload-list-picture-card {
+.admin-workspace .ota-dragger .ant-upload-list-picture-card {
   max-height: 16rem;
   overflow-y: auto;
 }
 
-.ota-dragger-icon {
+.admin-workspace .ota-dragger-icon {
   display: flex;
   justify-content: center;
   color: var(--color-text-secondary);
 }
 
-.ota-thumbs {
+.admin-workspace .ota-thumbs {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-bottom: var(--space-4);
 }
 
-.ota-thumb {
+.admin-workspace .ota-thumb {
   border-radius: var(--radius-sm);
   object-fit: cover;
 }
 
-.ota-thumb-more {
+.admin-workspace .ota-thumb-more {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -245,24 +370,24 @@
   color: var(--color-text-secondary);
 }
 
-.ota-mono {
+.admin-workspace .ota-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.85em;
 }
 
-.ota-hash {
+.admin-workspace .ota-hash {
   overflow-wrap: anywhere;
 }
 
-.ota-deploy.ant-card {
+.admin-workspace .ota-deploy.ant-card {
   margin-top: var(--space-4);
 }
 
-.ota-robot-select {
+.admin-workspace .ota-robot-select {
   min-width: 18rem;
 }
 
-.ota-deploy-meta {
+.admin-workspace .ota-deploy-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -270,27 +395,27 @@
   margin-top: var(--space-3);
 }
 
-.ota-deploy-message {
+.admin-workspace .ota-deploy-message {
   margin: var(--space-2) 0 0;
 }
 
-.ota-robot-card.ant-card {
+.admin-workspace .ota-robot-card.ant-card {
   min-width: 15rem;
 }
 
-.ota-row-selected > td {
-  background: rgba(37, 99, 235, 0.06) !important;
+.admin-workspace .ota-row-selected > td {
+  background: var(--color-primary-subtle) !important;
 }
 
-.ota-admin .admin-data-table .ant-table-tbody > tr {
+.admin-workspace .ota-admin .admin-data-table .ant-table-tbody > tr {
   cursor: pointer;
 }
 
-.ota-charts {
+.admin-workspace .ota-charts {
   margin-top: var(--space-2);
 }
 
-.ota-chart-legend {
+.admin-workspace .ota-chart-legend {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -300,8 +425,8 @@
   font-size: 0.85rem;
 }
 
-.ota-chart-legend i,
-.ota-tooltip i {
+.admin-workspace .ota-chart-legend i,
+.admin-workspace .ota-tooltip i {
   display: inline-block;
   width: 10px;
   height: 10px;
@@ -310,50 +435,50 @@
   vertical-align: -1px;
 }
 
-.ota-chart-note {
+.admin-workspace .ota-chart-note {
   margin-left: auto;
   font-size: 0.8rem;
 }
 
-.ota-chart {
+.admin-workspace .ota-chart {
   margin: 0;
 }
 
-.ota-chart figcaption {
+.admin-workspace .ota-chart figcaption {
   margin-bottom: var(--space-1);
   color: var(--color-text);
   font-weight: 600;
   font-size: 0.85rem;
 }
 
-.ota-chart-wrap {
+.admin-workspace .ota-chart-wrap {
   position: relative;
 }
 
-.ota-chart svg {
+.admin-workspace .ota-chart svg {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
 
-.ota-grid {
+.admin-workspace .ota-grid {
   stroke: var(--color-border);
   stroke-width: 1;
 }
 
-.ota-axis {
+.admin-workspace .ota-axis {
   fill: var(--color-text-secondary);
   font-size: 10px;
 }
 
-.ota-crosshair {
+.admin-workspace .ota-crosshair {
   stroke: var(--color-text-secondary);
   stroke-width: 1;
   stroke-dasharray: 3 3;
 }
 
-.ota-tooltip {
+.admin-workspace .ota-tooltip {
   position: absolute;
   top: 0;
   transform: translateX(-50%);
