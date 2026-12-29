@@ -47,23 +47,101 @@
   margin-bottom: var(--space-4);
 }
 
+.staff-table-overview {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.staff-table-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.staff-table-filter {
+  padding: 0.25rem 0.4rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.staff-table-filter:hover,
+.staff-table-filter.is-active {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-text-primary);
+}
+
+.staff-table-filter:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 .staff-table-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
   gap: var(--space-3);
 }
 
 .staff-table-item {
   display: grid;
-  align-content: start;
-  justify-items: start;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: stretch;
+  justify-items: stretch;
   gap: var(--space-2);
   min-width: 0;
-  min-height: 8.5rem;
+  min-height: 9.75rem;
   padding: var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
+}
+
+.staff-table-card-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.staff-table-card-heading > svg {
+  flex: none;
+}
+
+.staff-table-card-heading > .ant-typography {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.staff-table-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.staff-table-summary {
+  line-height: 1.4;
+}
+
+.staff-table-item.is-occupied {
+  border-color: color-mix(in srgb, var(--color-primary) 38%, var(--color-border));
+  background: color-mix(in srgb, var(--color-primary-subtle) 55%, var(--color-surface));
+}
+
+.staff-table-item.is-payment-pending {
+  border-color: #f5c27a;
+  background: #fff7ed;
 }
 
 .staff-table-button {
@@ -86,8 +164,167 @@
   outline-offset: 2px;
 }
 
+.staff-table-button.is-occupied:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-subtle);
+}
+
+.staff-table-button.is-payment-pending:hover {
+  border-color: #e58b00;
+  background: #fff1d6;
+}
+
+.staff-table-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.staff-table-button.is-occupied .staff-table-action {
+  border-color: color-mix(in srgb, var(--color-primary) 42%, var(--color-border));
+  color: var(--color-primary);
+}
+
+.staff-table-button.is-payment-pending .staff-table-action {
+  border-color: #f5c27a;
+  background: #f79009;
+  color: #fff;
+}
+
 .staff-table-item > .ant-tag {
+  justify-self: start;
+  max-width: 100%;
   margin-inline-end: 0;
+  white-space: nowrap;
+}
+
+.staff-table-orders-summary {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.staff-table-orders-summary > div:first-child,
+.staff-table-order-title {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.staff-table-orders-totals {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.staff-table-orders-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.staff-table-order-card {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.staff-table-order-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.staff-table-order-heading .ant-tag {
+  margin-inline-end: 0;
+}
+
+.staff-table-order-items {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.staff-table-order-item {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.staff-table-order-dish-image {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-subtle, var(--color-primary-subtle));
+  color: var(--color-text-secondary);
+}
+
+.staff-table-order-dish-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.staff-table-order-dish-info {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+}
+
+.staff-table-order-dish-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.staff-table-order-dish-heading > .ant-typography {
+  min-width: 0;
+}
+
+.staff-table-order-dish-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.staff-table-order-dish-actions .ant-tag {
+  max-width: 100%;
+  margin-inline-end: 0;
+  white-space: normal;
+  text-align: center;
+}
+
+.staff-table-order-dish-actions .ant-btn {
+  min-height: 1.8rem;
+  margin-inline-end: 0;
+}
+
+.staff-table-orders-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
 }
 
 .staff-order-modal-copy {
@@ -133,6 +370,21 @@
 
 .staff-order-modal {
   max-width: calc(100vw - var(--space-4) - var(--space-4));
+}
+
+.staff-table-orders-modal {
+  max-width: calc(100vw - var(--space-4) - var(--space-4));
+}
+
+.staff-table-orders-modal .ant-modal-content {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--space-8));
+}
+
+.staff-table-orders-modal .ant-modal-body {
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .staff-order-modal .ant-modal-content {
@@ -379,8 +631,37 @@
     align-items: flex-start;
   }
 
+  .staff-table-order-item {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+  }
+
+  .staff-table-order-dish-image {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .staff-table-order-dish-actions {
+    grid-column: 2;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .staff-table-order-dish-heading {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .staff-table-orders-totals {
+    flex-direction: column;
+  }
+
   .staff-order-modal .ant-modal-header,
   .staff-order-modal .ant-modal-body {
+    padding: var(--space-4);
+  }
+
+  .staff-table-orders-modal .ant-modal-header,
+  .staff-table-orders-modal .ant-modal-body {
     padding: var(--space-4);
   }
 

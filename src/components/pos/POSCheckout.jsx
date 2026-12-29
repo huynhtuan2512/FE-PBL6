@@ -13,12 +13,26 @@ const ORDER_STATUS = {
   DELIVERING: { label: 'Đã phục vụ · chờ thanh toán', color: 'blue' },
 }
 
-export default function POSCheckout({ orders, dishes, onChanged, onRetry, onNotify, loading, error }) {
+export default function POSCheckout({
+  orders,
+  dishes,
+  onChanged,
+  onRetry,
+  onNotify,
+  loading,
+  error,
+  allOrders,
+  preferredOrderId,
+  onClearPreferredOrder,
+}) {
   const [selectedId, setSelectedId] = useState('')
   const [busy, setBusy] = useState(false)
 
-  const openOrders = (orders ?? []).filter((item) => item.order_status === 'DELIVERING')
-  const order = openOrders.find((item) => String(item.order_id) === selectedId) ?? openOrders[0]
+  const sourceOrders = preferredOrderId ? (allOrders ?? orders) : orders
+  const openOrders = (sourceOrders ?? []).filter((item) => item.order_status === 'DELIVERING')
+  const order = openOrders.find((item) => String(item.order_id) === String(preferredOrderId))
+    ?? openOrders.find((item) => String(item.order_id) === selectedId)
+    ?? openOrders[0]
   const { details, loading: detailsLoading, error: detailsError, retry } = useOrderDetails(order)
   const dishById = Object.fromEntries((dishes ?? []).map((dish) => [dish.dish_id, dish]))
   const orderStatus = ORDER_STATUS[order?.order_status] ?? { label: order?.order_status, color: 'default' }
@@ -33,6 +47,7 @@ export default function POSCheckout({ orders, dishes, onChanged, onRetry, onNoti
         ? `Hóa đơn ${invoice.invoice_id} đã thanh toán; đơn và bàn đã được đồng bộ.`
         : `Đã thanh toán đơn #${order.order_id}; mã hóa đơn ${invoice.invoice_id}.`)
       setSelectedId('')
+      onClearPreferredOrder?.()
       await onChanged()
     } catch (requestError) {
       onNotify(getErrorMessage(requestError), 'danger')
@@ -66,7 +81,10 @@ export default function POSCheckout({ orders, dishes, onChanged, onRetry, onNoti
           <Typography.Text id="staff-order-select-label">Chọn đơn hàng</Typography.Text>
           <Select
             value={String(order.order_id)}
-            onChange={setSelectedId}
+            onChange={(value) => {
+              setSelectedId(value)
+              onClearPreferredOrder?.()
+            }}
             options={openOrders.map((item) => ({
               value: String(item.order_id),
               label: `#${item.order_id} · Bàn ${item.table_id} · ${formatVND(item.total_amount)}`,

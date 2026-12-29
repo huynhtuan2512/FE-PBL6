@@ -44,7 +44,7 @@ export default function TableOrderModal({
     <Modal
       className="staff-order-modal"
       open
-      title={`Đặt món · Bàn ${String(table.table_number).padStart(2, '0')}`}
+      title={`${table.status === 'OCCUPIED' ? 'Gọi món' : 'Đặt món'} · Bàn ${String(table.table_number).padStart(2, '0')}`}
       onCancel={onClose}
       footer={null}
       mask={{ closable: false }}
@@ -52,7 +52,9 @@ export default function TableOrderModal({
       width={640}
     >
       <p className="staff-order-modal-copy">
-        Chọn các món và số lượng. Bàn sẽ chuyển sang trạng thái đang dùng sau khi tạo đơn thành công.
+        {table.status === 'OCCUPIED'
+          ? 'Chọn món và số lượng để tạo đơn mới cho bàn đang dùng.'
+          : 'Chọn các món và số lượng. Bàn sẽ chuyển sang trạng thái đang dùng sau khi tạo đơn thành công.'}
       </p>
       {dishesLoading && dishes === null && (
         <DataState status="loading" message="Đang tải thực đơn..." />

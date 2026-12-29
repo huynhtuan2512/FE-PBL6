@@ -15,6 +15,7 @@ import KitchenKDS from '../components/kitchen/KitchenKDS'
 import POSCheckout from '../components/pos/POSCheckout'
 import TableGrid from '../components/tables/TableGrid'
 import TableOrderModal from '../components/tables/TableOrderModal'
+import TableOrdersModal from '../components/tables/TableOrdersModal'
 import { useAuth } from '../context/AuthContext'
 import { useApi } from '../hooks/useApi'
 import { getOrders } from '../services/orderService'
@@ -27,6 +28,8 @@ import './staff-workspace.css'
 export default function StaffWorkspace({ onNotify }) {
   const [orderSearch, setOrderSearch] = useState('')
   const [selectedTable, setSelectedTable] = useState(null)
+  const [viewingTable, setViewingTable] = useState(null)
+  const [preferredOrderId, setPreferredOrderId] = useState(null)
   const { currentUser } = useAuth()
   const {
     data: orders,
@@ -67,6 +70,17 @@ export default function StaffWorkspace({ onNotify }) {
     reloadDishes()
     reloadTables()
     reloadRobots()
+  }
+  const selectPaymentOrder = (orderId) => {
+    setPreferredOrderId(orderId)
+    window.requestAnimationFrame(() => {
+      document.querySelector('.staff-checkout-panel')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    })
+  }
+  const selectTableForOrder = (table) => {
+    setPreferredOrderId(null)
+    setViewingTable(null)
+    setSelectedTable(table)
   }
 
   const matchingOrders = useMemo(
@@ -133,7 +147,15 @@ export default function StaffWorkspace({ onNotify }) {
             action={<Button onClick={() => reloadTables()}>Thử lại</Button>}
           />
         )}
-        {tables && <TableGrid tables={tables} onSelectTable={setSelectedTable} />}
+        {tables && (
+          <TableGrid
+            tables={tables}
+            orders={orders ?? []}
+            onSelectTable={selectTableForOrder}
+            onViewTable={setViewingTable}
+            onSelectPaymentOrder={selectPaymentOrder}
+          />
+        )}
       </ContentPanel>
 
       {selectedTable && (
@@ -150,6 +172,22 @@ export default function StaffWorkspace({ onNotify }) {
             onNotify(message)
             refresh()
           }}
+        />
+      )}
+
+      {viewingTable && (
+        <TableOrdersModal
+          table={viewingTable}
+          orders={(orders ?? []).filter((order) =>
+            String(order.table_id) === String(viewingTable.table_id)
+            && !['COMPLETED', 'CANCELLED'].includes(order.order_status),
+          )}
+          dishes={dishes}
+          robots={robots}
+          onClose={() => setViewingTable(null)}
+          onAddItems={selectTableForOrder}
+          onChanged={refresh}
+          onNotify={onNotify}
         />
       )}
 
@@ -205,12 +243,15 @@ export default function StaffWorkspace({ onNotify }) {
           />
           <POSCheckout
             orders={matchingOrders}
+            allOrders={orders}
             dishes={dishes}
             onChanged={refresh}
             onRetry={() => reloadOrders()}
             onNotify={onNotify}
             loading={ordersLoading}
             error={ordersError}
+            preferredOrderId={preferredOrderId}
+            onClearPreferredOrder={() => setPreferredOrderId(null)}
           />
           <Typography.Paragraph className="staff-payment-note" type="secondary">
             Thanh toán tiền mặt sẽ tạo hóa đơn và chuyển đơn sang Hoàn tất.
