@@ -198,13 +198,6 @@ function MenuAdmin({ onNotify }) {
           </Button>
         )}
       />
-      <Alert
-        className="admin-action-error"
-        type="info"
-        showIcon
-        title="Danh sách gồm cả món đang bán và đã ngừng bán."
-        description="Dùng nút trạng thái trên từng món để mở bán hoặc ngừng bán."
-      />
       {actionError && (
         <Alert
           className="admin-action-error"

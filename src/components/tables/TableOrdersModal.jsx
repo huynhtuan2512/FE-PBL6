@@ -100,24 +100,16 @@ export default function TableOrdersModal({
                         ? Math.min(quantity, Math.max(0, Math.trunc(parsedServed)))
                         : 0,
                     )
-                    const delivery = servedQuantity >= quantity
-                      ? { label: 'Đã giao', color: 'success' }
-                      : servedQuantity > 0
-                        ? { label: `Đã giao ${servedQuantity}/${quantity}`, color: 'processing' }
-                        : { label: 'Chờ robot giao', color: 'blue' }
-                    const taskEntry = robotTasks.find(({ task }) => task.detail_id === detail.detail_id)
+                    const taskEntry = robotTasks.find(({ task }) => String(task.detail_id) === String(detail.detail_id))
                     const taskStatus = taskEntry?.task.task_status
                     const itemStatus = servedQuantity >= quantity
-                      ? { label: 'Đã giao xong', color: 'success' }
-                      : servedQuantity > 0
-                        ? { label: `Đã giao ${servedQuantity}/${quantity}`, color: 'processing' }
-                        : taskStatus === 'DELIVERING'
-                          ? { label: 'Đang giao', color: 'gold' }
-                          : taskStatus === 'DELIVERED'
-                            ? { label: 'Robot đã giao · đang đồng bộ', color: 'processing' }
-                            : taskStatus === 'WAITING_FOR_DISH'
-                              ? { label: 'Chờ robot giao', color: 'blue' }
-                              : delivery
+                      || taskStatus === 'DELIVERED'
+                      ? { label: 'Đã giao', color: 'success' }
+                      : taskStatus === 'DELIVERING'
+                        ? { label: 'Robot đang giao', color: 'gold' }
+                        : taskStatus === 'FAILED'
+                          ? { label: 'Robot gặp lỗi', color: 'error' }
+                          : { label: 'Chờ robot giao', color: 'blue' }
                     const canCancel = !servedQuantity
                       && !['DELIVERING', 'DELIVERED'].includes(taskStatus)
                       && !['DELIVERING', 'COMPLETED', 'CANCELLED'].includes(order.order_status)

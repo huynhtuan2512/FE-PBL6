@@ -126,25 +126,25 @@ export default function Dashboard() {
 
       <Row gutter={[16, 16]}>
         <Col xs={24} xl={14}>
-          <ContentPanel className="dashboard-orders-panel">
+          <ContentPanel className="dashboard-orders-panel dashboard-section-orders">
             <SectionHeader title="Đơn hàng gần đây" className="dashboard-card-header" />
             {renderData(ordersState, orders, orderColumns, 'order_id', 'đơn hàng')}
           </ContentPanel>
         </Col>
         <Col xs={24} xl={10}>
-          <ContentPanel className="dashboard-alerts-panel">
+          <ContentPanel className="dashboard-alerts-panel dashboard-section-tables">
             <SectionHeader title="Trạng thái bàn" className="dashboard-card-header" />
             {renderData(tablesState, tables, tableColumns, 'table_id', 'bàn')}
           </ContentPanel>
         </Col>
         <Col xs={24} xl={12}>
-          <ContentPanel className="dashboard-orders-panel">
+          <ContentPanel className="dashboard-orders-panel dashboard-section-invoices">
             <SectionHeader title="Hóa đơn gần đây" className="dashboard-card-header" />
             {renderData(invoicesState, invoices, invoiceColumns, 'invoice_id', 'hóa đơn')}
           </ContentPanel>
         </Col>
         <Col xs={24} xl={12}>
-          <ContentPanel className="dashboard-orders-panel">
+          <ContentPanel className="dashboard-orders-panel dashboard-section-robots">
             <SectionHeader title="Trạng thái robot" className="dashboard-card-header" />
             {robotsState.loading && robotsState.data === null && (
               <DataState status="loading" message="Đang tải trạng thái robot..." />

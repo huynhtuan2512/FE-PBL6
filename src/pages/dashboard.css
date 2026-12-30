@@ -227,3 +227,31 @@
     padding: var(--space-3);
   }
 }
+
+.dashboard-section-orders .dashboard-card-header {
+  border-left: 3px solid #4f46e5;
+  background: #eef2ff;
+}
+
+.dashboard-section-tables .dashboard-card-header {
+  border-left: 3px solid #b45309;
+  background: #fffbeb;
+}
+
+.dashboard-section-invoices .dashboard-card-header {
+  border-left: 3px solid #047857;
+  background: #ecfdf5;
+}
+
+.dashboard-section-robots .dashboard-card-header {
+  border-left: 3px solid #7c3aed;
+  background: #f5f3ff;
+}
+
+.dashboard-section-orders .dashboard-card-header,
+.dashboard-section-tables .dashboard-card-header,
+.dashboard-section-invoices .dashboard-card-header,
+.dashboard-section-robots .dashboard-card-header {
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-md);
+}

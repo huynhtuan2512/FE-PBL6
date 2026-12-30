@@ -89,7 +89,7 @@ export default function StaffWorkspace({ onNotify }) {
   )
   const isRefreshing = ordersLoading || dishesLoading || tablesLoading || robotsLoading
   const ticketCount = (matchingOrders ?? []).filter((order) =>
-    ['PENDING', 'DELIVERING'].includes(order.order_status),
+    !['COMPLETED', 'CANCELLED'].includes(order.order_status),
   ).length
 
   return (
@@ -227,6 +227,7 @@ export default function StaffWorkspace({ onNotify }) {
             orders={matchingOrders}
             dishes={dishes}
             robots={robots}
+            tables={tables ?? []}
             onChanged={refresh}
             onRetry={() => reloadOrders()}
             onNotify={onNotify}
