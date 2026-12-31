@@ -7,13 +7,10 @@ export const parseApiDate = (value) => {
   const trimmed = value.trim()
   if (!trimmed) return new Date(NaN)
 
-  // Backend trả datetime MySQL không có hậu tố timezone.
-  // Không thêm Z (UTC), để trình duyệt hiểu theo giờ địa phương.
-  const hasTimezone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(trimmed)
-  if (hasTimezone) return new Date(trimmed)
-
-  // Hỗ trợ cả định dạng ISO và định dạng SQL "YYYY-MM-DD HH:mm:ss".
-  return new Date(trimmed.includes('T') ? trimmed : trimmed.replace(' ', 'T'))
+  // Backend trả giờ UTC không kèm múi giờ, nên gắn Z
+  const iso = trimmed.replace(' ', 'T')
+  const hasTimezone = /(?:Z|[+-]\d{2}:\d{2})$/i.test(iso)
+  return new Date(hasTimezone ? iso : `${iso}Z`)
 }
 
 export const formatClock = (iso) => {
